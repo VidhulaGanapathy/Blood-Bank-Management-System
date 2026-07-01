@@ -1,0 +1,37 @@
+{% extends "patients/layout.html" %}
+
+{% block head %}
+
+    <style>
+        h1{
+            text-align: center;
+        }
+    </style>
+
+{% endblock %}
+
+{% block body %}
+
+    <h1>PATIENT REGISTRATION</h1>
+
+    <form action="{% url 'Patients_register' %}" method="post">
+        {% csrf_token %}
+        <input type="text" name="first_name" placeholder="First_Name">
+        <input type="text" name="last_name" placeholder="Last_Name">
+        <input type="text" name="username" placeholder="Username">
+        <input type="password" name="password" placeholder="Password">
+        <input type="number" name="age" placeholder="Age">
+        <input type="text" name="blood_group" placeholder="Blood_Group">
+        <input type="text" name="disease" placeholder="Disease">
+        <input type="text" name="doctor_name" placeholder="Doctor_Name">
+        <input type="text" name="address" placeholder="Address">
+        <input type="tel" name="contact_no" placeholder="Contact_Number">
+
+        <input type="submit" value="REGISTER">
+
+    </form>
+    
+    <p>Already have an account? <a href="{% url 'Patients_login' %}">Login to Continue</a> </p>
+    <a href="{% url 'BloodVault_index' %}">Home</a>
+
+{% endblock %}

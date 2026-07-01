@@ -1,0 +1,22 @@
+{% extends 'Admins/layout.html' %}
+
+{% block head %}
+
+{% endblock %}
+
+{% block body %}
+    <h1>ADMIN LOGIN</h1>
+
+    {% if message %} 
+        <div>{{ message }}</div>
+    {% endif %}
+
+    <form action="{% url 'Admins_login' %}" method="post">
+        {% csrf_token %}
+        <input type="text" name="username" placeholder="Username">
+        <input type="password" name="password" placeholder="Password">
+        <input type="submit" value="Login">
+    </form>
+
+    <a href="{% url 'BloodVault_index' %}">Home</a>
+{% endblock %}

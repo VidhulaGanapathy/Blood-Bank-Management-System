@@ -1,0 +1,29 @@
+{% extends "donors/layout.html" %}
+
+{% block head %}
+    <style>
+        h1{
+            text-align: center;
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+    <h1>DONOR LOGIN</h1>
+
+    {% if message %}
+        <div>{{ message }}</div>
+    {% endif %}
+
+    <form action="{% url 'Donors_login' %}" method = "post">
+        {% csrf_token %}
+        <input type="text" name="username" placeholder="Username">
+        <input type="password" name="password" placeholder="Password">
+        <input type="submit" value="Login">
+    </form>
+
+    <p>Do you have an account? <a href="{% url 'Donors_register' %}">Register now</a> </p>
+
+    <a href="{% url 'BloodVault_index' %}">Home</a>
+    
+{% endblock %}

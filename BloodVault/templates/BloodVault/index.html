@@ -1,0 +1,60 @@
+{% extends "BloodVault/layout.html" %}
+
+
+{% block head %}
+    {%  load static %}
+    <style>
+        h1,h5{
+            text-align: center;
+        }
+        .button-container{
+            text-align: center;
+            justify-content: center;      
+        }
+        button{
+            padding: 15px 25px;
+            font-size: 15px;
+            background-color: #eb5656;
+            border-radius: 5px;
+            border-color: black;
+        }
+        h1{
+            font-size: 80px;
+            color: #b00707;
+        }
+        h5{
+            font-size: 25px;
+        }
+        body{
+            background-image: url("{% static 'bg_image.png' %}");
+        }
+    </style>
+    <script>
+        document.addEventListener('DOMContentLoaded', function(){
+            document.querySelector('#Patient').onclick = function(){
+                window.location.href = "{% url 'Patients_login' %}"
+            };
+            document.querySelector('#Donor').onclick = function(){
+                window.location.href = "{% url 'Donors_login' %}"
+            };
+            document.querySelector('#Admin').onclick = function(){
+                window.location.href = "{% url 'Admins_login' %}"
+            };
+
+        });
+    </script>
+{% endblock%}
+
+{% block body %}
+    <h5>BLOOD BANK MANAGEMENT SYSTEM</h5>
+    <h1>BLOOD VAULT</h1>
+
+    <div class="button-container">
+        <button id="Admin">ADMIN</button><br><br>
+        <button id="Patient">PATIENT</button><br><br>
+        <button id="Donor">DONOR</button><br>
+    </div>
+
+
+
+{% endblock %}
