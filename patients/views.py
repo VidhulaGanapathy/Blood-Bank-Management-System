@@ -1,6 +1,6 @@
 from django.shortcuts import render, redirect
 from django.http import HttpResponseRedirect
-from django.contrib.auth import authenticate, login
+from django.contrib.auth import authenticate, login, logout
 from django.urls import reverse
 from .models import Patient
 from django.contrib.auth.hashers import make_password,check_password
@@ -51,5 +51,10 @@ def patient_register(request):
     
     return render(request, "patients/register.html")
 
-
+def patient_logout(request):
+    logout(request)
+    return render(request, "patients/login.html",{
+        "message":"Logged out."
+    })
 # Create your views here.
+

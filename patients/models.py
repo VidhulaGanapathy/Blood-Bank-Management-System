@@ -15,3 +15,24 @@ class Patient(models.Model):
 
     def __str__(self):
         return self.username
+    
+
+class BloodRequest(models.Model):
+    STATUS_CHOICES = [
+        ('requested','Requested'),
+        ('pending','Pending'),
+        ('approved','Approved'),
+        ('rejected','Rejected'),
+    ]
+
+    patient = models.ForeignKey(Patient, on_delete=models.CASCADE)
+    patient_name = models.CharField(max_length=100)
+    patient_age = models.PositiveIntegerField()
+    reason = models.TextField()
+    blood_group = models.CharField(max_length=5)
+    unit_ml = models.PositiveIntegerField()
+    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='requested')
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.patient_name} - {self.blood_group} - {self.status}"

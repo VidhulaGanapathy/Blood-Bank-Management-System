@@ -1,7 +1,18 @@
 {% extends "patients/layout.html" %}
 
+{% block head %}
+    <title>Patient Dashboard</title>
+{% endblock %}
+
 {% block body %}
 
     <h1>Hii</h1>
+
+    <div class="button-row">
+        <a href="{% url 'make_request' %}"> MAKE REQUEST</a>
+
+    </div>
+    
+    <a href="{% url 'Patients_logout' %}">Logout</a>
 
 {% endblock %}
