@@ -1,0 +1,16 @@
+{% extends "patients/layout.html" %}
+
+{% block body %}
+    <a href="{% url 'Patients_logout' %}">Logout</a>
+
+    <h2>MAKE BLOOD REQUEST</h2>
+    <p>Requesting as: <strong>{{ request.session.patient_first_name }}</strong></p>
+
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">REQUEST</button>
+    </form>
+
+
+{% endblock %}

@@ -2,8 +2,9 @@ from django.shortcuts import render, redirect
 from django.http import HttpResponseRedirect
 from django.contrib.auth import authenticate, login, logout
 from django.urls import reverse
-from .models import Patient
+from .models import Patient, BloodRequest
 from django.contrib.auth.hashers import make_password,check_password
+from .forms import BloodRequestForm
 
 
 def index(request):
@@ -19,6 +20,7 @@ def patient_login(request):
             patient = Patient.objects.get(username=username)
 
             if check_password(password, patient.password):
+                request.session['patient_id'] = patient.id
                 return HttpResponseRedirect(reverse("Patients_index"))
             else:
                 return render(request, "patients/login.html", {
@@ -57,4 +59,38 @@ def patient_logout(request):
         "message":"Logged out."
     })
 # Create your views here.
+
+def patient_make_request(request):
+    
+    patient_id=request.session.get('patient_id')
+    if not patient_id:
+        return redirect('Patients_login')
+    
+    patient = Patient.objects.get(id=patient_id)
+
+    if request.method=='POST':
+        form = BloodRequestForm(request.POST)
+        if form.is_valid():
+            new_request = form.save(commit=False)
+            new_request.patient = patient
+            new_request.patient_name = f"{patient.first_name} {patient.last_name}"
+            new_request.save()
+            return redirect('Patients_request_made')
+    else:
+        form = BloodRequestForm()
+
+    return render(request, 'patients/make_request.html',{
+        'form':form
+    })
+
+def patient_request_made(request):
+    patient_id = request.session.get('patient_id')
+    if not patient_id:
+        return redirect('Patients_login')
+    
+    patient = Patient.objects.get(id=patient_id)
+    requests = BloodRequest.objects.filter(patient=patient).order_by('-created_at')
+    return render (request, 'patients/request_made.html',{
+        'requests':requests
+    })
 
