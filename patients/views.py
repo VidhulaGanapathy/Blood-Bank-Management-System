@@ -5,6 +5,7 @@ from django.urls import reverse
 from .models import Patient, BloodRequest
 from django.contrib.auth.hashers import make_password,check_password
 from .forms import BloodRequestForm
+from django.views.decorators.cache import never_cache
 
 
 def index(request):
@@ -60,6 +61,7 @@ def patient_logout(request):
     })
 # Create your views here.
 
+# @never_cache
 def patient_make_request(request):
     
     patient_id=request.session.get('patient_id')
@@ -79,8 +81,10 @@ def patient_make_request(request):
     else:
         form = BloodRequestForm()
 
+
     return render(request, 'patients/make_request.html',{
-        'form':form
+        'form':form,
+        'patient' : patient,
     })
 
 def patient_request_made(request):
